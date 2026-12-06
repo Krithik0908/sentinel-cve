@@ -82,3 +82,14 @@ function buildDependencyGraph(lockfilePath = path.resolve(process.cwd(), 'packag
 }
 
 module.exports = { buildDependencyGraph };
+
+if (require.main === module) {
+  const lockfilePath = path.resolve(
+    __dirname,
+    '../../../scripts/test-repo/package-lock.json'
+  );
+  const result = buildDependencyGraph(lockfilePath);
+
+  console.log(`Found ${result.length} packages:\n`);
+  result.forEach((pkg) => console.log(`  ${pkg.name}@${pkg.version}`));
+}
